@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Grade 7 MCQ Puzzle</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #eef2f7;
+  padding: 20px;
+}
+h1 {
+  text-align: center;
+}
+.question {
+  background: white;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+}
+label {
+  display: block;
+  margin: 6px 0;
+}
+</style>
+</head>
+<body>
+
+<h1>Grade 7 Final Revision – MCQ Puzzle</h1>
+<div id="quiz"></div>
+
+<script>
+const questions = [
+  { q:"What is the immediate help given before a doctor arrives?",
+    o:["Care","Recovery","First Aid","Treatment"] },
+
+  { q:"Which UAE organization is similar to the Red Cross?",
+    o:["WHO","UNICEF","Emirates Red Crescent","Red Shield"] },
+
+  { q:"Which injury uses the RICE method?",
+    o:["Burn","Cut","Sprain","Choking"] },
+
+  { q:"Who founded Taoism?",
+    o:["Confucius","Laozi","Cai Lun","Qin Shi Huang"] },
+
+  { q:"What book contains Confucius’ teachings?",
+    o:["Tao Te Ching","The Analects","Book of Rites","Mandate"] },
+
+  { q:"Who invented paper?",
+    o:["Laozi","Confucius","Cai Lun","Qin Shi Huang"] },
+
+  { q:"Which dynasty developed block printing?",
+    o:["Han","Tang","Qing","Zhou"] },
+
+  { q:"What army was buried near Xi’an?",
+    o:["Stone Army","Bronze Army","Terracotta Army","Clay Guard"] },
+
+  { q:"What material feeds silkworms?",
+    o:["Bamboo","Cotton","Mulberry leaves","Rice leaves"] },
+
+  { q:"What invention was first used for fireworks?",
+    o:["Paper","Compass","Gunpowder","Silk"] },
+
+  { q:"What ingredient is in gunpowder?",
+    o:["Sugar","Saltpeter","Oil","Water"] },
+
+  { q:"What is a mosque tower called?",
+    o:["Dome","Minaret","Gate","Hall"] },
+
+  { q:"Which city had the first Muslim community in China?",
+    o:["Beijing","Shanghai","Xi’an","Guangzhou"] },
+
+  { q:"Which route made silk famous?",
+    o:["Gold Road","Spice Road","Silk Road","Trade Route"] },
+
+  { q:"Who was buried with the Terracotta Army?",
+    o:["Confucius","Laozi","Qin Shi Huang","Cai Lun"] },
+
+  { q:"What tool checks body temperature?",
+    o:["Bandage","Thermometer","Tweezers","Scissors"] },
+
+  { q:"Which pottery is thin and white?",
+    o:["Terracotta","Stoneware","Porcelain","Clayware"] },
+
+  { q:"Which philosopher taught respect and morality?",
+    o:["Laozi","Confucius","Buddha","Mencius"] },
+
+  { q:"Which metal was used in ancient Chinese bells?",
+    o:["Iron","Gold","Bronze","Steel"] },
+
+  { q:"What kind of relief helps after disasters?",
+    o:["Medical","Education","Disaster","Food"] }
+];
+
+// shuffle function
+function shuffle(arr){
+  for(let i=arr.length-1;i>0;i--){
+    let j=Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+}
+
+// scramble questions and choices
+shuffle(questions);
+questions.forEach(q => shuffle(q.o));
+
+const quiz = document.getElementById("quiz");
+
+questions.forEach((q,i)=>{
+  let div = document.createElement("div");
+  div.className = "question";
+  div.innerHTML = `<b>${i+1}. ${q.q}</b><br>`;
+  q.o.forEach(opt=>{
+    div.innerHTML += `
+      <label>
+        <input type="radio" name="q${i}">
+        ${opt}
+      </label>`;
+  });
+  quiz.appendChild(div);
+});
+</script>
+
+</body>
+</html>
